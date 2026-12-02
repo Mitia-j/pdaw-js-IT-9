@@ -32,4 +32,33 @@ document.getElementById("calc-btn").addEventListener("click", function () {
     if (!cor) {
         return;
     }
+
+    let b = w/(h * h);
+    let color, text;
+    if (b < 18.5) {
+        color = "#2a9d8f";
+        text = "Subponderal";
+    } else if (b < 25) {
+        color = "#e9a03b";
+        text = "Greutate normală";
+    }
+    else {
+        color = "#c0392b";
+        text = "Supraponderal";
+    }
+
+    resTitle.textContent = "Indicele de masă corporală: " + b.toFixed(1);
+    descRes.textContent = text;
+    resBlock.style.backgroundColor = color;
+    resBlock.style.display = "flex";
+});
+
+document.getElementById("clearBtn").addEventListener("click", function () {
+    weight.value = "";
+    height.value = "";
+    weight.classList.remove("error");
+    height.classList.remove("error");
+    weightErr.style.display = "none";
+    heightErr.style.display = "none";
+    resBlock.style.display = "none";
 });
